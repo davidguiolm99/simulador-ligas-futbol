@@ -1,4 +1,4 @@
-package com.github.davidguiolm.league_manager;
+package com.github.davidguiolm;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

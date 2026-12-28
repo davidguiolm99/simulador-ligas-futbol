@@ -7,26 +7,11 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.1</version>
-		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.github.davidguiolm</groupId>
-	<artifactId>league-manager</artifactId>
+	<artifactId>simulador-ligas-futbol</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name />
-	<description />
-	<url />
-	<licenses>
-		<license />
-	</licenses>
-	<developers>
-		<developer />
-	</developers>
-	<scm>
-		<connection />
-		<developerConnection />
-		<tag />
-		<url />
-	</scm>
+	
 	<properties>
 		<java.version>26</java.version>
 		<maven.compiler.source>26</maven.compiler.source>
