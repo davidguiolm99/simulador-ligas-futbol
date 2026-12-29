@@ -28,14 +28,14 @@ public class LigasServiceImpl implements LigasService {
 	@Override
 	public RegistroLigaResponse consultarLigaPorId(Integer idLiga) throws RegistroNoEncontradoException {
 		Liga entity = repository.findById(idLiga).orElseThrow(
-				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: {}", idLiga)));
+				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idLiga)));
 		return mapper.entityToResponseDto(entity);
 	}
 
 	@Override
 	public List<RegistroLigaResponse> consultarLigasPorParametros(String nombre) {
 		List<Liga> entidades;
-		if (Objects.nonNull(nombre)) {
+		if (Objects.nonNull(nombre) && !nombre.isBlank()) {
 			entidades = repository.findByNombre(nombre);
 		} else {
 			entidades = repository.findAll();
@@ -52,7 +52,7 @@ public class LigasServiceImpl implements LigasService {
 	@Override
 	public void eliminarLigaPorId(Integer idLiga) throws RegistroNoEncontradoException {
 		Liga entity = repository.findById(idLiga).orElseThrow(
-				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: {}", idLiga)));
+				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idLiga)));
 		repository.deleteById(entity.getId());
 
 	}
