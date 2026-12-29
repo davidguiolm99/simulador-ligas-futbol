@@ -14,9 +14,7 @@ public class LigaMapper {
 	}
 	
 	public Liga createRequestDtoToEntity(CrearLigaRequest request) {
-		Liga entity = new Liga();
-		entity.setNombre(request.nombre());
-		return entity;
+		return new Liga(request.nombre());
 	}
 
 }

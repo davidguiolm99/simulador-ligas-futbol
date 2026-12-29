@@ -22,6 +22,10 @@ public class Liga {
 	public Liga() {
 		
 	}
+	
+	public Liga(String nombre) {
+		setNombre(nombre);
+	}
 
 	public Integer getId() {
 		return id;
