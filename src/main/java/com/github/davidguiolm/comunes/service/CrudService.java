@@ -6,14 +6,14 @@ import com.github.davidguiolm.comunes.dto.request.BusquedaParametrizadaRequest;
 import com.github.davidguiolm.comunes.dto.request.CrearEntidadRequest;
 import com.github.davidguiolm.comunes.dto.response.RegistroEntidadResponse;
 
-public interface CrudService<ID, E extends RegistroEntidadResponse, BR extends BusquedaParametrizadaRequest, CR extends CrearEntidadRequest> {
+public interface CrudService<ID, RESPONSE extends RegistroEntidadResponse, PETICION_BUSQUEDA extends BusquedaParametrizadaRequest, PETICION_CREAR extends CrearEntidadRequest> {
 
-	public E consultarRegistroPorID(ID idRegistro);
+	RESPONSE consultarRegistroPorID(ID idRegistro);
 
-	public List<E> consultarRegistrosPorParametros(BR request);
+	List<RESPONSE> consultarRegistrosPorParametros(PETICION_BUSQUEDA request);
 
-	public E crearRegistro(CR request);
+	RESPONSE crearRegistro(PETICION_CREAR request);
 
-	public void eliminarRegistroPorId(ID idRegistro);
+	void eliminarRegistroPorId(ID idRegistro);
 
 }

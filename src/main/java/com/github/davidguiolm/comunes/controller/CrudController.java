@@ -3,19 +3,31 @@ package com.github.davidguiolm.comunes.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.github.davidguiolm.comunes.dto.request.BusquedaParametrizadaRequest;
 import com.github.davidguiolm.comunes.dto.request.CrearEntidadRequest;
 import com.github.davidguiolm.comunes.dto.response.RegistroEntidadResponse;
 
-public interface CrudController<ID, E extends RegistroEntidadResponse, BR extends BusquedaParametrizadaRequest, CR extends CrearEntidadRequest> {
+import jakarta.validation.Valid;
 
-	public ResponseEntity<E> consultarPorId(ID id);
+public interface CrudController<ID, RESPONSE extends RegistroEntidadResponse, PETICION_BUSQUEDA extends BusquedaParametrizadaRequest, PETICION_CREAR extends CrearEntidadRequest> {
 
-	public ResponseEntity<List<E>> consultarPorParametros(BR request);
+	@GetMapping("/{id}")
+	public ResponseEntity<RESPONSE> consultarPorId(@PathVariable(name = "id") ID id);
 
-	public ResponseEntity<E> crear(CR request);
+	@GetMapping
+	public ResponseEntity<List<RESPONSE>> consultarPorParametros(@ModelAttribute @Valid PETICION_BUSQUEDA request);
 
-	public ResponseEntity<Void> eliminarPorId(ID id);
+	@PostMapping
+	public ResponseEntity<RESPONSE> crear(@RequestBody @Valid PETICION_CREAR request);
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> eliminarPorId(@PathVariable(name = "id") ID id);
 
 }
