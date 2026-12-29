@@ -1,5 +1,7 @@
 package com.github.davidguiolm.liga.dto.response;
 
-public record RegistroLigaResponse(Integer id, String nombre) {
+import com.github.davidguiolm.comunes.dto.response.RegistroEntidadResponse;
+
+public record RegistroLigaResponse(Integer id, String nombre) implements RegistroEntidadResponse{
 
 }

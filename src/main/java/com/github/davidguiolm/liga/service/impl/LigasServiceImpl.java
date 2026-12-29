@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 import com.github.davidguiolm.comunes.exception.RegistroNoEncontradoException;
+import com.github.davidguiolm.liga.dto.request.BusquedaLigasParametrizadaRequest;
 import com.github.davidguiolm.liga.dto.request.CrearLigaRequest;
 import com.github.davidguiolm.liga.dto.response.RegistroLigaResponse;
 import com.github.davidguiolm.liga.mapper.LigaMapper;
@@ -26,14 +27,15 @@ public class LigasServiceImpl implements LigasService {
 	}
 
 	@Override
-	public RegistroLigaResponse consultarLigaPorId(Integer idLiga) throws RegistroNoEncontradoException {
-		Liga entity = repository.findById(idLiga).orElseThrow(
-				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idLiga)));
+	public RegistroLigaResponse consultarRegistroPorID(Integer idRegistro) {
+		Liga entity = repository.findById(idRegistro).orElseThrow(
+				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idRegistro)));
 		return mapper.entityToResponseDto(entity);
 	}
 
 	@Override
-	public List<RegistroLigaResponse> consultarLigasPorParametros(String nombre) {
+	public List<RegistroLigaResponse> consultarRegistrosPorParametros(BusquedaLigasParametrizadaRequest request) {
+		String nombre = request.nombre();
 		List<Liga> entidades;
 		if (Objects.nonNull(nombre) && !nombre.isBlank()) {
 			entidades = repository.findByNombre(nombre);
@@ -44,17 +46,16 @@ public class LigasServiceImpl implements LigasService {
 	}
 
 	@Override
-	public RegistroLigaResponse crearLiga(CrearLigaRequest request) {
+	public RegistroLigaResponse crearRegistro(CrearLigaRequest request) {
 		Liga nuevaLiga = mapper.createRequestDtoToEntity(request);
 		return mapper.entityToResponseDto(repository.save(nuevaLiga));
 	}
 
 	@Override
-	public void eliminarLigaPorId(Integer idLiga) throws RegistroNoEncontradoException {
-		Liga entity = repository.findById(idLiga).orElseThrow(
-				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idLiga)));
+	public void eliminarRegistroPorId(Integer idRegistro) {
+		Liga entity = repository.findById(idRegistro).orElseThrow(
+				() -> new RegistroNoEncontradoException(String.format("No existe la liga con id: %d", idRegistro)));
 		repository.deleteById(entity.getId());
-
 	}
 
 }
